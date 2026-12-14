@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mein Bilderbuch</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+img {
+    width: 100vw;
+    height: 100vh;
+    object-fit: contain;
+}
+</style>
+</head>
+
+<body>
+
+<img id="bild"
+     src="bild1.png"
+     alt="Bilderbuch">
+
+<script>
+
+// Hier kannst du beliebige unterstützte Bildformate eintragen
+const bilder = [
+    "bild1.png",
+    "bild2.png",
+    "bild3.png",
+    "bild4.png",
+    "bild5.png",
+    "bild6.png"
+];
+
+let position = 0;
+
+function wechseln() {
+    document.getElementById("bild").src = bilder[position];
+    position = (position + 1) % bilder.length;
+}
+
+// Erstes Bild anzeigen
+wechseln();
+
+// Automatischer Wechsel alle 10 Sekunden
+setInterval(wechseln, 20000);
+
+</script>
+
+</body>
+</html>
